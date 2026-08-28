@@ -1,0 +1,25 @@
+---
+description: Core coding standards and production-ready bar for Curtio Backend
+alwaysApply: true
+---
+
+# Project standards
+
+- Follow existing repo conventions before introducing new patterns or libraries.
+- This repo is JavaScript (CommonJS). Do not convert files to TypeScript unless the user explicitly asks.
+- Prefer small, reusable functions over duplication. Prefer composition over inheritance.
+- Use async/await. Do not swallow errors.
+- Keep new endpoints consistent with existing layering: router → controller → service. Do not put Mongo queries in `server.js`.
+- Do not remove or skip existing tests to make a change pass.
+- Never expose secrets or commit `.env` files.
+- Never push directly to `main`. Branch, open a PR, then merge.
+- Keep product name **Curtio**. Do not reintroduce Brevly, Bravely, or brev.ly in API messages or new docs.
+
+## Production-ready bar
+
+Before considering a task complete:
+
+- Verify the requirement against running code, not stale frontend docs.
+- Check edge cases and negative paths (400/401/403/409 as used today).
+- Recommend or add tests if the change is untested.
+- Call out security or performance risks. Never return `error.stack` to clients.

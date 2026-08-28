@@ -1,0 +1,18 @@
+---
+description: Jest + supertest conventions for Curtio Backend
+globs: tests/**
+alwaysApply: false
+---
+
+# Backend tests
+
+- Framework: Jest + supertest. The app is exported from `server.js` (`NODE_ENV=test` skips listen).
+- Existing files: `tests/login.test.js`, `register.test.js`, `url.test.js`. Do not delete them.
+- Use a dedicated test database (`DB_URL` / `MONGO_URI`). Never run tests against production Atlas.
+- Clean up documents you create (`deleteMany` in `afterAll` / per-test).
+- When adding auth, URL, or tracking behavior, extend API tests for success and the main failure codes (400/401/403/409).
+
+```javascript
+// ❌ BAD — pointing Jest at production Mongo to "just run tests"
+// ✅ GOOD — DB_URL=mongodb://127.0.0.1:27017/curtio_test_db npm test
+```

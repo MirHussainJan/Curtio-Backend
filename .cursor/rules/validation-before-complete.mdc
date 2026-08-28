@@ -1,0 +1,15 @@
+---
+description: Required checks before declaring backend work complete
+alwaysApply: true
+---
+
+# Validation before complete
+
+Do not report a coding task complete until relevant checks have been run.
+
+- `npm test` (Jest `--ci --runInBand`). Tests expect Mongo via `DB_URL` / `MONGO_URI`.
+- Do not point tests at a production Atlas database.
+- CI (`.github/workflows/ci.yml`) runs the same Jest suite against Mongo 6 on `main` and `prod` PRs.
+- Husky `pre-push` runs `npm test`. Do not disable it to ship.
+
+If Mongo is unavailable locally, say so. Never claim tests passed without running them.

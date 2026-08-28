@@ -1,0 +1,14 @@
+---
+description: Keep backend docs accurate; do not invent markdown or stale API contracts
+globs: "**/*.md"
+alwaysApply: false
+---
+
+# Documentation
+
+- Code and tests are the source of truth.
+- Do not create new markdown files unless the user asked.
+- Verify paths, script names, env vars, and routes before documenting them.
+- JSON responses use `{ success, message, ... }`. Auth success returns `apiToken` and `LoginUser`.
+- Live routes include `/api/auth/*`, `/api/urls`, `POST /api/track/:shortCode`, `POST /api/preclick/:shortCode`, and `GET /:shortCode`.
+- If frontend `DEVELOPER_DOCS.md` disagrees with this repo, follow this repo unless the user asked to change the contract.
