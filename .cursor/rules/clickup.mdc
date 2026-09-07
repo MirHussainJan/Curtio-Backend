@@ -1,0 +1,66 @@
+---
+description: ClickUp-first workflow — identify or create a task before coding, track it until complete
+alwaysApply: true
+---
+
+# ClickUp workflow (required before any work)
+
+Before starting **any** task in this repo — bug fix, feature, refactor, chore, investigation, or deploy — **assess ClickUp first**. Do not write code until a task is linked or created.
+
+## Where tasks live
+
+- Space: **proto-it** (`1100360000002477`)
+- Default list: **Curtio** (`1100360000003094`)
+- Assignee: **Muhammad Nabeel Asif** (`66016396` / `nabeel.asif362@gmail.com`)
+- Prefix titles with **`[Backend]`** in this repo (`[Frontend]` only if the work is clearly frontend-only).
+
+If ClickUp MCP is unavailable, **stop and report** — do not skip tracking unless the user says `skip clickup`.
+
+## 1. Assess first
+
+1. Search with `clickup_search` or `clickup_filter_tasks` (feature, route, error, files).
+2. Prefer the **Curtio** list; search the workspace if nothing matches.
+3. Tell the user the task name + URL, or that none exists.
+
+## 2. If a task exists
+
+- Share the URL before coding.
+- Set status **`in progress`** and **`start_date`** (if missing).
+- Comment with findings, PR/branch links, and blockers as you go.
+- Keep assignee = Nabeel. Never leave the task unassigned.
+
+## 3. If none exists
+
+Create on the **Curtio** list before coding:
+
+- Title like `[Backend] Fix JWT expiry on login`
+- Assignee Nabeel, status `in progress`, `start_date` = now
+- Description with the Timing block + issue/scope
+- Share the URL, then code
+
+## 4. Close the loop
+
+When the work is **verified complete** (not merely pushed):
+
+- Status **`complete`**
+- **`due_date`** = finish time (UTC+5)
+- Update Timing: Started / Finished / Duration
+- Add a short summary and PR/branch links if any
+
+Do not set `time_estimate` unless asked.
+
+## Timing block (required at top of description)
+
+- **Started:** `YYYY-MM-DD HH:MM` (UTC+5)
+- **Finished:** fill when done
+- **Duration:** e.g. `~25 minutes`
+
+Status flow on this list: `to do` → `in progress` → `complete`.
+
+## `/pr` command
+
+When the user runs **`/pr`** (see `.cursor/commands/pr.md`):
+
+1. Run this ClickUp workflow **before commit** and **after the PR is created/updated**.
+2. Link PR URL, branch, and commit SHA on the task; include the task URL in the PR body.
+3. Keep status **`in progress`** while the PR is open. Mark **`complete`** only after the work is verified (or the user confirms merge) — opening a PR is not completion.
